@@ -10,6 +10,8 @@
 // Gauss L(n=1000)  = 7.540332706099e+00
 // Trapz L(n=1000)  = 7.540331571809e+00
 // ******************************************************************
+//
+// 29.5 **** output in print was inverted (everything else is ok)
 #include <iostream>
 #include <iomanip>
 #include <cmath>
