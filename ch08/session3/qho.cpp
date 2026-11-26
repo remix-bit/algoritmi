@@ -18,6 +18,15 @@ double derground(double x) {
   return - ground(x) * x * (x * x * 2.0 + 1.0) * 0.5 / (x * x);
 }
 
+// it would be best not to use a different density of points on the left
+// and on the right: fix the total number of points, and subdivide them
+// into two non-equal sets.
+// doing it this way we have the same precision on both sides
+
+// he even uses x = xi + (i+1) * dx instead of x += dx, when updating time
+// inside of the loops
+// (i think this way is better because of precision limits)
+
 int main() {
   ofstream fdata;
   fdata.open("qho.dat");
@@ -97,6 +106,12 @@ int main() {
     cout << "eigen energy for bracket " << j+1 << " = "
          << eigenE << endl;
   }
+
+  // TODO: plot the eigenfunctions, and remember that the initial conditions
+  // should be properly inited so that odd functions are in fact odd
+  // (the residual is transparent to changes in sign that involve both the
+  // function and the derivative. we should change the sign of the init
+  // conditions by hand)
 
   return 0;
 }
