@@ -1,9 +1,8 @@
 #include <iostream>
 #include <iomanip>
+#include <cmath>
 
 using namespace std;
-
-// it does not work: wonder why!
 
 void SwapRows(double**, double*, int, int , int);
 
@@ -32,10 +31,6 @@ int main() {
   b = new double [n];
 
   b[0] = 5; b[1] = 16; b[2] = 22; b[3] = 15;
-
-  SwapRows(A, b, 0, 1, n);
-
-  cout << A[0][1] << A[1][1] << endl;
 
   double *x;
   x = new double [n];
@@ -95,13 +90,18 @@ int main() {
 }
 
 
-void SwapRows(double **A, double *b, int n, int m, int size) {
-  double *data;
+void SwapRows(double **A, double *b, int row1, int row2, int size) {
+  double tmp;    // = temporay double to store values 
 
-  A[n] = data + (size * m);
-  A[m] = data + (size * n);
+  // switch rows in A matrix
+  for (int col = 0; col < size; col++) {
+    tmp = A[row1][col];
+    A[row1][col] = A[row2][col];
+    A[row2][col] = tmp;
+  }
 
-  double tmp = b[n];
-  b[n] = b[m];
-  b[m] = tmp;
+  // switch rows in b vector
+  tmp = b[row1];
+  b[row1] = b[row2];
+  b[row2] = tmp;
 }
