@@ -26,6 +26,7 @@ int main() {
   double xf = 1; double yf = 1;
   double h  = fabs(xf-xi) / Nint;
   
+  // everything has length Npt, then we fix what we need later
   double a[Npt], b[Npt], c[Npt], v[Npt];
   double x[Npt];
   double y[Npt];   // = sol
@@ -40,7 +41,6 @@ int main() {
 
   v[1]     -= yi;
   v[Npt-2] -= yf;
-  
 
   TriDiag(a + 1, b + 1, c + 1, v + 1, y + 1, Ninc);
 
@@ -86,5 +86,3 @@ void TriDiag(double *a, double *b, double *c,
   delete[] p;
   delete[] h;
 }
-
-
