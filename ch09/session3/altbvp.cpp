@@ -73,8 +73,8 @@ void TriDiag(double *a, double *b, double *c,
   }
 
   // (last case because p is longer than h)
-  p[N-1] = (v[N-1] - a[N-2] * p[N-2]) /
-             (b[N-1] - a[N-2] * h[N-2]);
+  p[N-1] = (v[N-1] - a[N-1] * p[N-2]) /
+             (b[N-1] - a[N-1] * h[N-2]);
 
   // then we use backsub (also separating the first pathological case)
 
