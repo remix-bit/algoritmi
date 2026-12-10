@@ -25,7 +25,7 @@ int main() {
   double xL = 0; double xR = 1;
   double yD = 0; double yU = 1;
 
-  // memory allocation for two solutions
+  // memory allocation for solution
   double **phi;
   phi    = new double*[NX];
   phi[0] = new double[NX * NY];
